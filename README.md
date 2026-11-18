@@ -21,7 +21,7 @@ Touchdown currently presents a relocation workflow centered around:
 - dashboard task tracking, search, and urgent-item visibility
 - document upload, organization, and preparation guide downloads
 - profile management with prefill and readiness helpers
-- data export, local sign-out controls, and dark mode support
+- data export, backup import review, local sign-out controls, and dark mode support
 
 The app uses hash-based client-side routing, so it can be hosted as a static single-page application without extra rewrite complexity.
 
