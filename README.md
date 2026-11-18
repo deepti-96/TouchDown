@@ -159,6 +159,7 @@ This snapshot already includes a number of usability and cleanup improvements, i
 - inline color-scheme declaration to prevent dark-mode FOUC
 - print stylesheet that strips navigation chrome for clean printed output
 - native app structure with semantic landmarks for assistive technology orientation
+- backup import that validates an exported JSON file and summarizes its contents
 
 ## Maintenance Notes
 
