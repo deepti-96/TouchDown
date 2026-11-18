@@ -130,6 +130,7 @@ A few boundaries are important to call out clearly when sharing this repo:
 - repository-level edits happen against compiled assets rather than source components
 - deeper architecture details are not recoverable from this artifact alone
 - validation and behavior changes should be treated as bundle-level patches, not full source maintenance
+- backup import only validates and summarizes an exported file; restoring its contents requires the connected backend/API and is not available in this static build
 
 ## Current Build Highlights
 
