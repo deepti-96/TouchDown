@@ -47,7 +47,7 @@ This command serves the static frontend only. API-backed authentication, profile
 
 ## Repository Contents
 
-The repository intentionally stays small and tracks just the shipped app shell plus minimal repo metadata.
+The repository intentionally stays small and tracks just the shipped app shell plus minimal repo metadata. The `assets/` bundle filenames are content-hashed and change on every rebuild, so the exact names below are specific to the current build.
 
 | Path | Purpose |
 | --- | --- |
