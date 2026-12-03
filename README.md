@@ -41,7 +41,7 @@ Because this repository is already a compiled static build, you can preview it l
 python3 -m http.server 8000
 ```
 
-Then open [http://localhost:8000/](http://localhost:8000/).
+Then open [http://localhost:8000/](http://localhost:8000/). Opening `index.html` directly over `file://` will not work, because the module scripts and hash routing require an HTTP server.
 
 This command serves the static frontend only. API-backed authentication, profile, task, and document flows require the separately deployed backend/API described below.
 
