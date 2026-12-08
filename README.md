@@ -45,6 +45,16 @@ Then open [http://localhost:8000/](http://localhost:8000/). Opening `index.html`
 
 This command serves the static frontend only. API-backed authentication, profile, task, and document flows require the separately deployed backend/API described below.
 
+## Validating the Build
+
+A lightweight validation script checks that the shipped artifact is intact after manual edits to the compiled assets. Run it from the repository root:
+
+```bash
+node test/check.mjs
+```
+
+It verifies that the core files exist, the JavaScript bundle parses, the asset references in `index.html` resolve to real files, key `data-testid` hooks are present, the reduced-motion guard is still in the stylesheet, and retired terminology has not returned. It exits non-zero if any check fails. This validates the build artifact; it is not a substitute for the original source test suites.
+
 ## Repository Contents
 
 The repository intentionally stays small and tracks just the shipped app shell plus minimal repo metadata. The `assets/` bundle filenames are content-hashed and change on every rebuild, so the exact names below are specific to the current build.
