@@ -1,0 +1,84 @@
+// Artifact validation for the Touchdown compiled build.
+// Run with: node test/check.mjs
+// Exits non-zero if any check fails. This is a regression guard for the
+// manual edits this repo receives against its compiled assets.
+
+import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const JS = "assets/index-CRLi9VJE.js";
+const CSS = "assets/index-CVMP6SqA.css";
+
+let failures = 0;
+function check(name, fn) {
+  try {
+    const result = fn();
+    if (result === false) throw new Error("assertion returned false");
+    console.log(`ok   - ${name}`);
+  } catch (err) {
+    failures++;
+    console.error(`FAIL - ${name}: ${err.message}`);
+  }
+}
+
+const read = (p) => readFileSync(join(root, p), "utf8");
+
+// 1. Core files exist.
+for (const f of ["index.html", "README.md", JS, CSS, "favicon.svg"]) {
+  check(`file exists: ${f}`, () => {
+    if (!existsSync(join(root, f))) throw new Error("missing");
+  });
+}
+
+// 2. The JS bundle parses (would have caught the nesting break).
+check("js bundle parses", () => {
+  execFileSync(process.execPath, ["--check", join(root, JS)], {
+    stdio: ["ignore", "ignore", "pipe"],
+  });
+});
+
+// 3. HTML references resolve to files that exist on disk.
+check("html asset references resolve", () => {
+  const html = read("index.html");
+  const refs = [...html.matchAll(/assets\/index-[A-Za-z0-9]+\.(?:js|css)/g)].map(
+    (m) => m[0]
+  );
+  if (refs.length === 0) throw new Error("no asset references found in index.html");
+  for (const ref of refs) {
+    if (!existsSync(join(root, ref))) throw new Error(`referenced asset missing: ${ref}`);
+  }
+});
+
+// 4. Key data-testid hooks are present exactly once.
+check("key data-testids present", () => {
+  const js = read(JS);
+  for (const id of [
+    "export-data-btn",
+    "td-import-data",
+    "file-input",
+    "demo-account-login",
+  ]) {
+    const n = js.split(`"data-testid":"${id}"`).length - 1;
+    if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
+  }
+});
+
+// 5. Reduced-motion guard still present in the stylesheet.
+check("reduced-motion guard present", () => {
+  if (!read(CSS).includes("prefers-reduced-motion"))
+    throw new Error("prefers-reduced-motion rule missing from stylesheet");
+});
+
+// 6. Retired terminology has not crept back in.
+check("no stale terminology", () => {
+  const text = read(JS) + read("README.md");
+  for (const term of ["document vault", "move summary", "Sign in to demo account"]) {
+    if (text.includes(term)) throw new Error(`stale term present: "${term}"`);
+  }
+});
+
+console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
+process.exit(failures === 0 ? 0 : 1);
