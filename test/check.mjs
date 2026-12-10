@@ -121,5 +121,14 @@ check("no unexpected duplicate aria-labels", () => {
     throw new Error(`duplicate aria-labels: ${dups.map(([k, v]) => `${k} (${v})`).join(", ")}`);
 });
 
+// 11. The import feature's key hooks are present exactly once.
+check("import feature hooks present", () => {
+  const js = read(JS);
+  for (const id of ["td-import-data", "td-import-summary", "td-import-error"]) {
+    const n = js.split(`"data-testid":"${id}"`).length - 1;
+    if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
+  }
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
