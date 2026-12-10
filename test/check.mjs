@@ -87,5 +87,13 @@ check("html has lang and title", () => {
   if (!/<title>[^<]+<\/title>/.test(html)) throw new Error("missing or empty <title>");
 });
 
+// 8. The stylesheet has balanced braces (catches a truncated or broken CSS edit).
+check("css braces balanced", () => {
+  const css = read(CSS);
+  const open = (css.match(/{/g) || []).length;
+  const close = (css.match(/}/g) || []).length;
+  if (open !== close) throw new Error(`unbalanced braces: ${open} open vs ${close} close`);
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
