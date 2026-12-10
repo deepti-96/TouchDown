@@ -107,5 +107,19 @@ check("blank-target links use noopener", () => {
   }
 });
 
+// 10. No duplicate static aria-labels, except intentionally shared ones.
+// "Sign in" is shared by several sign-in controls on purpose.
+check("no unexpected duplicate aria-labels", () => {
+  const js = read(JS);
+  const allowed = new Set(["Sign in"]);
+  const counts = {};
+  for (const m of js.matchAll(/"aria-label":"([^"$}]+)"/g)) {
+    counts[m[1]] = (counts[m[1]] || 0) + 1;
+  }
+  const dups = Object.entries(counts).filter(([k, v]) => v > 1 && !allowed.has(k));
+  if (dups.length)
+    throw new Error(`duplicate aria-labels: ${dups.map(([k, v]) => `${k} (${v})`).join(", ")}`);
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
