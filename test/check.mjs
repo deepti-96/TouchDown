@@ -124,7 +124,12 @@ check("no unexpected duplicate aria-labels", () => {
 // 11. The import feature's key hooks are present exactly once.
 check("import feature hooks present", () => {
   const js = read(JS);
-  for (const id of ["td-import-data", "td-import-summary", "td-import-error"]) {
+  for (const id of [
+    "td-import-data",
+    "td-import-summary",
+    "td-import-error",
+    "td-import-copy",
+  ]) {
     const n = js.split(`"data-testid":"${id}"`).length - 1;
     if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
   }
