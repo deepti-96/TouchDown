@@ -95,5 +95,17 @@ check("css braces balanced", () => {
   if (open !== close) throw new Error(`unbalanced braces: ${open} open vs ${close} close`);
 });
 
+// 9. Every target="_blank" link carries rel="noopener" (tab-nabbing guard).
+check("blank-target links use noopener", () => {
+  const js = read(JS);
+  const matches = [...js.matchAll(/target:"_blank"/g)];
+  if (matches.length === 0) return; // nothing to check
+  for (const m of matches) {
+    const window = js.slice(Math.max(0, m.index - 140), m.index + 140);
+    if (!window.includes("noopener"))
+      throw new Error("a _blank link is missing rel=noopener");
+  }
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
