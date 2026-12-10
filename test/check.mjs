@@ -80,5 +80,12 @@ check("no stale terminology", () => {
   }
 });
 
+// 7. HTML document has a lang attribute and a non-empty title.
+check("html has lang and title", () => {
+  const html = read("index.html");
+  if (!/<html[^>]*\blang="[^"]+"/.test(html)) throw new Error("missing <html lang>");
+  if (!/<title>[^<]+<\/title>/.test(html)) throw new Error("missing or empty <title>");
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
