@@ -60,6 +60,7 @@ check("key data-testids present", () => {
     "td-import-data",
     "file-input",
     "demo-account-login",
+    "task-export-csv",
   ]) {
     const n = js.split(`"data-testid":"${id}"`).length - 1;
     if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
