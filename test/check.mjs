@@ -62,6 +62,8 @@ check("key data-testids present", () => {
     "demo-account-login",
     "task-export-csv",
     "task-complete-all",
+    "profile-collapse-all",
+    "profile-expand-all",
   ]) {
     const n = js.split(`"data-testid":"${id}"`).length - 1;
     if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
