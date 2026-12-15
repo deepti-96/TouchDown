@@ -183,5 +183,11 @@ check("static data-testids unique", () => {
     throw new Error(`duplicate testids: ${dups.map(([k, v]) => `${k} (${v})`).join(", ")}`);
 });
 
+// 18. No stray console.log left in the shipped bundle.
+check("no console.log in bundle", () => {
+  const n = (read(JS).match(/console\.log/g) || []).length;
+  if (n > 0) throw new Error(`found ${n} console.log call(s) in bundle`);
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
