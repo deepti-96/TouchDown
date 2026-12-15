@@ -151,5 +151,12 @@ check("viewport meta present", () => {
     throw new Error("missing <meta name=viewport>");
 });
 
+// 14. Open Graph tags present for link previews.
+check("open graph tags present", () => {
+  const html = read("index.html");
+  const n = (html.match(/property="og:/g) || []).length;
+  if (n < 1) throw new Error("no Open Graph meta tags found");
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
