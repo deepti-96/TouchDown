@@ -171,5 +171,17 @@ check("root theme tokens present", () => {
   if (!css.includes("--primary")) throw new Error("--primary token missing");
 });
 
+// 17. No duplicate static data-testid values (dynamic template ones are ignored).
+check("static data-testids unique", () => {
+  const js = read(JS);
+  const counts = {};
+  for (const m of js.matchAll(/"data-testid":"([^"$`}]+)"/g)) {
+    counts[m[1]] = (counts[m[1]] || 0) + 1;
+  }
+  const dups = Object.entries(counts).filter(([, v]) => v > 1);
+  if (dups.length)
+    throw new Error(`duplicate testids: ${dups.map(([k, v]) => `${k} (${v})`).join(", ")}`);
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
