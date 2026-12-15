@@ -139,5 +139,11 @@ check("import feature hooks present", () => {
   }
 });
 
+// 12. Favicon is a valid SVG.
+check("favicon is svg", () => {
+  const svg = read("favicon.svg");
+  if (!svg.includes("<svg")) throw new Error("favicon.svg has no <svg> root");
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
