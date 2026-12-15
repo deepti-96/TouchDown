@@ -145,5 +145,11 @@ check("favicon is svg", () => {
   if (!svg.includes("<svg")) throw new Error("favicon.svg has no <svg> root");
 });
 
+// 13. Responsive viewport meta is present.
+check("viewport meta present", () => {
+  if (!/name="viewport"/.test(read("index.html")))
+    throw new Error("missing <meta name=viewport>");
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
