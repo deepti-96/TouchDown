@@ -164,5 +164,12 @@ check("theme-color meta present", () => {
     throw new Error("missing <meta name=theme-color>");
 });
 
+// 16. Stylesheet defines :root theme tokens.
+check("root theme tokens present", () => {
+  const css = read(CSS);
+  if (!css.includes(":root")) throw new Error("no :root block in stylesheet");
+  if (!css.includes("--primary")) throw new Error("--primary token missing");
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
