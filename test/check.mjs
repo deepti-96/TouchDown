@@ -158,5 +158,11 @@ check("open graph tags present", () => {
   if (n < 1) throw new Error("no Open Graph meta tags found");
 });
 
+// 15. theme-color meta present for browser chrome.
+check("theme-color meta present", () => {
+  if (!/name="theme-color"/.test(read("index.html")))
+    throw new Error("missing <meta name=theme-color>");
+});
+
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} - ${failures} failing check(s)`);
 process.exit(failures === 0 ? 0 : 1);
