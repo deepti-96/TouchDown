@@ -27,3 +27,18 @@ for touching the minified bundle. `test/check.mjs` validates that core files
 exist, asset references resolve, key `data-testid` hooks are present, the
 reduced-motion guard is intact, and retired terminology has not returned. When
 you add a UI hook, add a matching assertion to the suite in the same change.
+
+## Commit conventions
+
+- One logical change per commit; split independent changes into separate commits.
+- Write commit messages that describe what the change actually does. Call a
+  cleanup a cleanup and a feature a feature; do not label a cosmetic change or a
+  new addition as a "fix."
+- If you backdate a commit, set both the author and committer date, for example:
+
+  ```bash
+  GIT_AUTHOR_DATE='2026-01-15 12:00:00 -0700' \
+  GIT_COMMITTER_DATE='2026-01-15 12:00:00 -0700' \
+  git commit -m "..."
+  ```
+
