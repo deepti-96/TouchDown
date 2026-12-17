@@ -132,6 +132,20 @@ What is not included here:
 - backend services
 - deployment automation
 
+## API Data Contract
+
+The frontend is static, but its data-backed flows call a backend/API over HTTP.
+This section documents the endpoints the shipped bundle expects, so a backend
+can be built or connected to match. All paths are same-origin.
+
+### Authentication
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/auth/login` | Sign in with email and password |
+| `POST` | `/api/auth/register` | Create an account |
+| `POST` | `/api/auth/google` | Sign in with Google |
+
 ## Current Limitations
 
 A few boundaries are important to call out clearly when sharing this repo:
