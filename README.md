@@ -177,6 +177,12 @@ backup-import review on the Privacy screen validates against the same shape.
 }
 ```
 
+### Request and response conventions
+
+- Requests and responses use `application/json`.
+- Requests are made same-origin; no cross-origin base URL is configured in this build.
+- A `401` response is treated as unauthenticated and sends the user back to sign-in.
+
 ## Current Limitations
 
 A few boundaries are important to call out clearly when sharing this repo:
