@@ -146,6 +146,22 @@ can be built or connected to match. All paths are same-origin.
 | `POST` | `/api/auth/register` | Create an account |
 | `POST` | `/api/auth/google` | Sign in with Google |
 
+### Resources
+
+Paths are keyed by the signed-in user id (`:userId`) or a record id (`:id`).
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/onboarding/:userId` | Submit onboarding (destination, visa, arrival date, nationality) |
+| `GET` | `/api/profile/:userId` | Fetch profile information |
+| `POST` | `/api/profile/:userId` | Save profile information |
+| `GET` | `/api/tasks/:userId` | List relocation checklist tasks |
+| `PATCH` | `/api/tasks/:id` | Update a task's status |
+| `GET` | `/api/uploads/:userId` | List uploaded documents |
+| `POST` | `/api/uploads/:userId` | Upload a document |
+| `GET` | `/api/uploads/file/:id` | Download a document file |
+| `DELETE` | `/api/uploads/:id` | Delete a document |
+
 ## Current Limitations
 
 A few boundaries are important to call out clearly when sharing this repo:
