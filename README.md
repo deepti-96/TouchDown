@@ -162,6 +162,21 @@ Paths are keyed by the signed-in user id (`:userId`) or a record id (`:id`).
 | `GET` | `/api/uploads/file/:id` | Download a document file |
 | `DELETE` | `/api/uploads/:id` | Delete a document |
 
+### Export / backup JSON shape
+
+The "Export My Data" action produces a JSON file with this top-level shape. The
+backup-import review on the Privacy screen validates against the same shape.
+
+```json
+{
+  "user": { "...": "account fields, without the password hash" },
+  "profile": { "...": "profile information" },
+  "tasks": [ "...task records" ],
+  "uploads": [ "...upload records" ],
+  "exportDate": "ISO 8601 timestamp"
+}
+```
+
 ## Current Limitations
 
 A few boundaries are important to call out clearly when sharing this repo:
