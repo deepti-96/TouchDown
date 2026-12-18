@@ -133,6 +133,7 @@ check("import feature hooks present", () => {
     "td-import-summary",
     "td-import-error",
     "td-import-copy",
+    "td-import-download",
   ]) {
     const n = js.split(`"data-testid":"${id}"`).length - 1;
     if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
