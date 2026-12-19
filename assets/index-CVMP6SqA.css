@@ -110,3 +110,5 @@ aside nav a{transition:background-color .15s ease,color .15s ease,padding-left .
 .td-rubber{animation:td-rubber .7s ease-out both}
 @keyframes td-heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
 .td-heartbeat{animation:td-heartbeat 1.4s ease-in-out infinite}
+@keyframes td-shake-x{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.td-shake-x{animation:td-shake-x .5s ease-in-out both}
