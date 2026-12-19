@@ -98,3 +98,5 @@ aside nav a{transition:background-color .15s ease,color .15s ease,padding-left .
 .td-fade-out{animation:td-fade-out .3s ease-in both}
 @keyframes td-fade-down{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 .td-fade-down{animation:td-fade-down .35s ease-out both}
+@keyframes td-slide-up-lg{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.td-slide-up-lg{animation:td-slide-up-lg .5s cubic-bezier(.16,1,.3,1) both}
