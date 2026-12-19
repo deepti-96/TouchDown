@@ -118,3 +118,5 @@ aside nav a{transition:background-color .15s ease,color .15s ease,padding-left .
 .td-reveal-right{animation:td-reveal-right .5s ease-out both}
 @keyframes td-grow{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .td-grow{animation:td-grow .3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes td-dim{from{opacity:1}to{opacity:.55}}
+.td-dim{animation:td-dim .3s ease-out both}
