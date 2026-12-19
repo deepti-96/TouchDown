@@ -104,3 +104,5 @@ aside nav a{transition:background-color .15s ease,color .15s ease,padding-left .
 .td-zoom-out{animation:td-zoom-out .3s ease-in both}
 @keyframes td-flip-in{from{opacity:0;transform:perspective(400px) rotateX(-18deg)}to{opacity:1;transform:perspective(400px) rotateX(0)}}
 .td-flip-in{animation:td-flip-in .4s ease-out both}
+@keyframes td-swing{20%{transform:rotate(10deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+.td-swing{animation:td-swing .6s ease-in-out both;transform-origin:top center}
