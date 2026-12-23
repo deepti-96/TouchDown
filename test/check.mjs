@@ -62,6 +62,7 @@ check("key data-testids present", () => {
     "demo-account-login",
     "task-export-csv",
     "task-complete-all",
+    "task-skip-all",
     "profile-collapse-all",
     "profile-expand-all",
     "reset-document-filters",
