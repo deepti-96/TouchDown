@@ -64,6 +64,7 @@ check("key data-testids present", () => {
     "task-complete-all",
     "profile-collapse-all",
     "profile-expand-all",
+    "reset-document-filters",
   ]) {
     const n = js.split(`"data-testid":"${id}"`).length - 1;
     if (n !== 1) throw new Error(`expected ${id} once, found ${n}`);
