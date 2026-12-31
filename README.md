@@ -18,7 +18,7 @@ Touchdown currently presents a relocation workflow centered around:
 
 - account registration and sign-in
 - destination, visa, arrival-date, and nationality setup
-- dashboard task tracking, search, and urgent-item visibility
+- dashboard task tracking, search, bulk actions, and CSV export
 - document upload, organization, and preparation guide downloads
 - profile management with prefill and readiness helpers
 - data export, backup import review, local sign-out controls, and dark mode support
