@@ -53,7 +53,7 @@ A lightweight validation script checks that the shipped artifact is intact after
 node test/check.mjs
 ```
 
-It verifies that the core files exist, the JavaScript bundle parses, the asset references in `index.html` resolve to real files, key `data-testid` hooks are present, the reduced-motion guard is still in the stylesheet, and retired terminology has not returned. It exits non-zero if any check fails. This validates the build artifact; it is not a substitute for the original source test suites.
+It verifies that the core files exist, the JavaScript bundle parses, the asset references in `index.html` resolve to real files, and key `data-testid` hooks are present and unique. It also checks document metadata (viewport, Open Graph, theme-color, a valid SVG favicon), the stylesheet (`:root` theme tokens, balanced braces, the reduced-motion guard), that external links use `rel="noopener"`, that no `console.log` remains in the bundle, and that retired terminology has not returned. It exits non-zero if any check fails. This validates the build artifact; it is not a substitute for the original source test suites.
 
 ## Repository Contents
 
