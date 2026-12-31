@@ -222,6 +222,11 @@ This snapshot already includes a number of usability and cleanup improvements, i
 - print stylesheet that strips navigation chrome for clean printed output
 - native app structure with semantic landmarks for assistive technology orientation
 - backup import that validates an exported JSON file and summarizes its contents
+- dashboard task CSV export of the currently filtered tasks
+- bulk "mark all complete" and "skip all" actions for visible tasks
+- per-task copy action and a profile export to JSON
+- collapsible profile sections with collapse-all and expand-all controls
+- dashboard status and category filters that persist across reloads
 
 ## Maintenance Notes
 
