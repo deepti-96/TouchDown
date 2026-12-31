@@ -74,9 +74,9 @@ The repository intentionally stays small and tracks just the shipped app shell p
 | --- | --- |
 | Authentication | Login and registration screens with a demo account path and email-based sign-in |
 | Onboarding | Destination country, visa type, arrival date, and nationality capture |
-| Dashboard | Checklist progress, filtering, search, and urgent-task visibility |
-| Documents | Preparation guides, document uploads, document category grouping, and downloads |
-| Profile | Profile details, move details and copy/download tools, and profile prefill helpers |
+| Dashboard | Checklist progress, filtering, search, urgent-task visibility, bulk complete/skip, per-task copy, and CSV export |
+| Documents | Preparation guides, document uploads, document category grouping, downloads, and a combined filter reset |
+| Profile | Profile details, move details and copy/download tools, profile prefill helpers, collapsible sections, and JSON export |
 | Privacy | Local data export, backup import review, and device sign-out controls |
 
 ## Routes
