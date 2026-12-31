@@ -239,6 +239,8 @@ When updating this artifact repo, the safest workflow is:
 5. Prefer small, reviewable commit slices when patching compiled assets directly.
 6. Re-check the bundled app shell after any manual asset patch.
 
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full compiled-asset edit workflow, verification steps, and commit conventions.
+
 ## Suggested Next Step
 
 For long-term maintainability, pair this frontend build with the original source repository so future documentation can cover the real stack, setup flow, environment variables, and deployment pipeline.
